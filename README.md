@@ -56,16 +56,20 @@ bash scripts/build-compact-macos.command
 
 El script valida los requisitos, compila y crea el ZIP dentro de
 `compact-builds/`. No instala herramientas ni reemplaza la app instalada.
-El workflow de este repositorio sólo realiza compilaciones manuales.
+Para reproducir localmente los controles específicos de Turner, usar
+`bash scripts/run-turner-local-checks.command`. Los workflows de GitHub fueron
+retirados de la rama activa y preservados como referencias inertes en
+`docs/archive/actions-20261129/`.
 
 Las versiones se solicitan en
 [`apps/turner/release.json`](https://github.com/Tangram-Space/updates/blob/main/apps/turner/release.json)
 del repositorio compartido: fija este repositorio de fuentes, un commit
-completo y la versión/revisión. El workflow central prueba y compila ese
-commit con un runner Intel estándar. Un job separado publica los tres
-archivos verificados y sólo entonces avanza el feed de Turner. No modifica
-los canales de otras aplicaciones ni la release global marcada como latest.
-La plantilla del workflow central se conserva en `ci/turner/turner-build.yml`.
+completo y la versión/revisión. La preparación vigente se ejecuta localmente
+en un Mac Intel; la publicación es una operación local separada y
+expresamente autorizada. Debe publicar los tres archivos verificados y sólo
+entonces avanzar el feed de Turner con los mismos bytes, sin modificar los
+canales de otras aplicaciones ni la release global marcada como latest. Las
+recetas remotas históricas se conservan únicamente en archivos de referencia.
 
 ### Alcance de las comprobaciones
 
@@ -82,8 +86,8 @@ en el iMac con Big Sur 11.7.10. El reemplazo completo de una app en ejecución
 mediante el actualizador todavía requiere una prueba real en macOS.
 
 - [Instrucciones y funciones conservadas](COMPACT-README.txt)
-- [Compilación manual de fuentes](.github/workflows/build-compact-macos.yml)
-- [Compilación y publicación central](https://github.com/Tangram-Space/updates/actions/workflows/turner-build.yml)
+- [Controles locales de Turner](scripts/run-turner-local-checks.command)
+- [Recetas históricas de Actions](docs/archive/actions-20261129/)
 
 ---
 
@@ -169,7 +173,7 @@ Base в web/vite.config.ts = '/tuner/' (repo name is lowercase "tuner").
 
 ## Скачать / Собрать
 
-Собери приложение самостоятельно (рекомендуется) или используй CI в GitHub Actions (workflow уже настроен).
+Собери приложение локально. GitHub Actions не используется для этой ветки.
 
 ## Структура проекта
 
