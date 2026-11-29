@@ -21,7 +21,10 @@ marker="$(mktemp "${TMPDIR:-/tmp}/turner-local-check.XXXXXX")"
 trap 'rm -f "$marker"' EXIT
 bash scripts/build-compact-macos.command
 
-mapfile -t candidates < <(find "$ROOT/compact-builds" -mindepth 1 -maxdepth 1 -type d -newer "$marker" -print)
+candidates=()
+while IFS= read -r candidate; do
+  candidates[${#candidates[@]}]="$candidate"
+done < <(find "$ROOT/compact-builds" -mindepth 1 -maxdepth 1 -type d -newer "$marker" -print)
 [[ "${#candidates[@]}" -eq 1 ]] || fail "No se pudo identificar de forma única el paquete recién construido."
 artifact="${candidates[0]}"
 zip="$(find "$artifact" -maxdepth 1 -type f -name 'Turner-v*-macos-x86_64.app.zip' -print)"
